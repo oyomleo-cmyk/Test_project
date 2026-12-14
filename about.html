@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — OYOM HOMES</title>
+  <meta name="description" content="Learn about OYOM HOMES and our approach to exceptional stays.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#15243a; --cream:#f4f1ea; --lime:#dbe6a2; --orange:#e66b43; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"DM Sans",sans-serif; color:var(--ink); background:#fff; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:1180px; margin:auto; padding-inline:28px; }
+    nav { height:86px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:10px; font-family:"Manrope",sans-serif; font-weight:700; letter-spacing:-.5px; }
+    .brand-mark { width:34px; height:34px; border:2px solid var(--ink); border-radius:50%; display:grid; place-items:center; }
+    .brand-mark:after { content:""; width:10px; height:16px; border:2px solid var(--ink); border-top:0; border-radius:0 0 10px 10px; }
+    .nav-links { display:flex; align-items:center; gap:34px; font-size:14px; font-weight:600; }
+    .nav-links a:last-child { border-bottom:2px solid var(--orange); padding-bottom:8px; }
+
+    .hero { background:var(--cream); min-height:620px; display:grid; grid-template-columns:46% 54%; }
+    .hero-copy { max-width:590px; justify-self:end; padding:92px 64px 70px 28px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:2.2px; font-size:12px; font-weight:700; color:var(--orange); }
+    h1 { font-family:"Manrope",sans-serif; font-size:64px; line-height:1.02; letter-spacing:-4px; margin:18px 0 24px; }
+    h1 em { font-family:Georgia,serif; font-weight:400; }
+    .hero-copy p { font-size:18px; line-height:1.75; color:#586158; max-width:480px; }
+    .hero-image { height:620px; }
+    .hero-image img { width:100%; height:100%; object-fit:cover; }
+
+    .story { padding:110px 0; }
+    .story-grid { display:grid; grid-template-columns:.75fr 1.25fr; gap:90px; }
+    .story-grid h2 { font-family:"Manrope",sans-serif; font-size:43px; line-height:1.1; letter-spacing:-2px; margin:12px 0 0; }
+    .story-body { columns:2; column-gap:36px; }
+    .story-body p { margin-top:0; line-height:1.85; color:#596158; }
+
+    .values { background:var(--ink); color:white; padding:82px 0 92px; }
+    .values h2 { font-family:"Manrope",sans-serif; font-size:38px; letter-spacing:-1.5px; margin:10px 0 38px; }
+    .values .eyebrow { color:var(--lime); }
+    .value-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .value { border-top:1px solid rgba(255,255,255,.22); padding-top:24px; }
+    .value-number { color:var(--lime); font-family:Georgia,serif; font-size:28px; }
+    .value h3 { font-family:"Manrope",sans-serif; font-size:21px; margin:18px 0 10px; }
+    .value p { color:#bbc2ce; line-height:1.7; }
+
+    footer { padding:36px 0; }
+    footer .wrap { display:flex; justify-content:space-between; align-items:center; }
+    .footer-links { display:flex; gap:24px; color:#727970; font-size:13px; }
+
+    @media (max-width:800px) {
+      .nav-links { display:none; }
+      .hero { grid-template-columns:1fr; }
+      .hero-copy { max-width:none; justify-self:auto; padding:64px 28px; }
+      h1 { font-size:48px; }
+      .hero-image { height:420px; }
+      .story { padding:78px 0; }
+      .story-grid { grid-template-columns:1fr; gap:28px; }
+      .story-body { columns:1; }
+      .value-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:600px) {
+      .wrap { padding-inline:18px; }
+      nav { height:72px; }
+      .hero-copy { padding:48px 18px 54px; }
+      h1 { font-size:43px; letter-spacing:-2.5px; }
+      .hero-image { height:350px; }
+      .story-grid h2 { font-size:34px; }
+      footer .wrap { align-items:flex-start; flex-direction:column; gap:24px; }
+      .footer-links { flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a class="brand" href="index.html" aria-label="OYOM HOMES home"><span class="brand-mark"></span><span>OYOM HOMES</span></a>
+      <div class="nav-links">
+        <a href="index.html#homes">Homes</a>
+        <a href="index.html#experience">Experiences</a>
+        <a href="#">Destinations</a>
+        <a href="about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">About OYOM HOMES</span>
+        <h1>Stays that feel <em>personal.</em></h1>
+        <p>We are a thoughtfully curated rental company connecting travelers with exceptional homes and the people who make each destination memorable.</p>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=88" alt="Beautiful, thoughtfully designed living space">
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="wrap story-grid">
+        <div>
+          <span class="eyebrow">Our story</span>
+          <h2>Designed around the way you travel.</h2>
+        </div>
+        <div class="story-body">
+          <p>OYOM HOMES began with a simple belief: where you stay should be just as meaningful as where you go. We seek out distinctive homes with character, comfort, and a genuine sense of place.</p>
+          <p>Every home is carefully selected for its design, location, and warm welcome. We work closely with local hosts and property owners to make sure each stay feels effortless from first booking to final checkout.</p>
+          <p>Whether you are planning a quiet weekend, a family gathering, or a longer escape, our team helps you find a place that fits naturally into your story.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="values">
+      <div class="wrap">
+        <span class="eyebrow">What guides us</span>
+        <h2>Good homes. Good hosts. Good memories.</h2>
+        <div class="value-grid">
+          <article class="value"><span class="value-number">01</span><h3>Thoughtfully selected</h3><p>We choose homes for their beauty, comfort, and connection to the surrounding community.</p></article>
+          <article class="value"><span class="value-number">02</span><h3>Personally supported</h3><p>Our team is here with clear information and attentive help before, during, and after your stay.</p></article>
+          <article class="value"><span class="value-number">03</span><h3>Rooted in place</h3><p>We celebrate local character and share trusted recommendations that help every destination come alive.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"></span><span>OYOM HOMES</span></a>
+      <div class="footer-links"><a href="#">Instagram</a><a href="#">Privacy</a><a href="#">Terms</a><span>© 2026 Oyom Homes</span></div>
+    </div>
+  </footer>
+</body>
+</html>

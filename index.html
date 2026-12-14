@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OYOM HOMES — Exceptional stays</title>
+  <meta name="description" content="Curated homes and apartments for meaningful stays.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#15243a; --cream:#f4f1ea; --lime:#dbe6a2; --orange:#e66b43; --muted:#6c746f; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:"DM Sans",sans-serif; color:var(--ink); background:#fff; }
+    a { color:inherit; text-decoration:none; }
+    button, input, select { font:inherit; }
+    .wrap { max-width:1180px; margin:auto; padding-inline:28px; }
+    nav { height:86px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:10px; font-family:"Manrope",sans-serif; font-weight:700; letter-spacing:-.5px; }
+    .brand-mark { width:34px; height:34px; border:2px solid var(--ink); border-radius:50%; display:grid; place-items:center; }
+    .brand-mark:after { content:""; width:10px; height:16px; border:2px solid var(--ink); border-top:0; border-radius:0 0 10px 10px; }
+    .nav-links { display:flex; align-items:center; gap:34px; font-size:14px; font-weight:600; }
+    .nav-links a { position:relative; }
+    .nav-links a:first-child:after { content:""; position:absolute; left:0; right:0; bottom:-8px; height:2px; background:var(--orange); }
+    .nav-actions { display:flex; align-items:center; gap:16px; }
+    .icon-btn { border:0; background:transparent; cursor:pointer; width:38px; height:38px; }
+    .menu-btn { display:none; }
+
+    .hero { min-height:610px; background:var(--cream); position:relative; overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:47% 53%; min-height:610px; }
+    .hero-copy { padding:76px 54px 50px 0; display:flex; flex-direction:column; align-items:flex-start; }
+    .eyebrow { text-transform:uppercase; letter-spacing:2.2px; font-size:12px; font-weight:700; color:var(--orange); }
+    h1 { font-family:"Manrope",sans-serif; font-size:66px; line-height:.98; letter-spacing:-4px; margin:22px 0 24px; max-width:520px; }
+    h1 em { font-family:Georgia,serif; font-weight:400; }
+    .hero-copy > p { max-width:430px; line-height:1.7; color:#586158; margin:0 0 32px; }
+    .primary { border:0; background:var(--ink); color:white; border-radius:40px; padding:16px 24px; font-weight:700; display:inline-flex; align-items:center; gap:14px; cursor:pointer; }
+    .primary span { width:26px; height:26px; border-radius:50%; background:var(--lime); color:var(--ink); display:grid; place-items:center; }
+    .hero-photo { height:610px; position:relative; }
+    .hero-photo img { width:100%; height:100%; object-fit:cover; }
+    .photo-tag { position:absolute; right:24px; bottom:24px; background:white; border-radius:4px; padding:10px 14px; font-size:12px; box-shadow:0 8px 30px rgba(20,36,58,.12); }
+
+    .search { position:absolute; z-index:3; left:50%; bottom:-42px; transform:translateX(-50%); width:min(1124px,calc(100% - 56px)); background:white; border-radius:8px; box-shadow:0 16px 50px rgba(21,36,58,.14); display:grid; grid-template-columns:1.35fr 1fr 1fr .8fr; min-height:84px; align-items:center; }
+    .search-field { height:44px; padding:0 24px; border-right:1px solid #e3e5e1; display:flex; flex-direction:column; justify-content:center; }
+    .search-field label { font-size:11px; text-transform:uppercase; letter-spacing:1.2px; color:#92988f; margin-bottom:5px; }
+    .search-field input, .search-field select { border:0; outline:0; background:white; color:var(--ink); font-weight:600; width:100%; }
+    .search-button { width:54px; height:54px; border-radius:50%; border:0; background:var(--orange); color:white; justify-self:center; cursor:pointer; font-size:20px; }
+
+    .properties { padding:128px 0 92px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; margin-bottom:32px; }
+    .section-head h2 { font-family:"Manrope",sans-serif; font-size:38px; letter-spacing:-2px; margin:8px 0 0; }
+    .text-link { font-weight:700; border-bottom:1px solid var(--ink); padding-bottom:5px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+    .card { border:1px solid #eceee9; border-radius:8px; overflow:hidden; background:white; transition:.25s; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 18px 35px rgba(21,36,58,.10); }
+    .card-image { height:260px; position:relative; overflow:hidden; }
+    .card-image img { width:100%; height:100%; object-fit:cover; transition:.5s; }
+    .card:hover img { transform:scale(1.03); }
+    .tag { position:absolute; left:14px; top:14px; background:white; border-radius:30px; padding:8px 11px; font-size:11px; font-weight:700; }
+    .heart { position:absolute; right:14px; top:14px; width:38px; height:38px; border:0; border-radius:50%; background:white; cursor:pointer; font-size:17px; }
+    .heart.active { color:var(--orange); }
+    .card-info { padding:18px 18px 20px; }
+    .card-top { display:flex; justify-content:space-between; gap:12px; }
+    .card h3 { margin:0 0 7px; font-family:"Manrope",sans-serif; font-size:18px; }
+    .location { color:#858c85; font-size:13px; }
+    .price { white-space:nowrap; font-weight:700; }
+    .price small { color:#858c85; font-weight:400; }
+
+    .experience { background:var(--ink); color:white; }
+    .experience-grid { min-height:430px; display:grid; grid-template-columns:54% 46%; }
+    .experience-image { margin:0; height:430px; }
+    .experience-image img { width:100%; height:100%; object-fit:cover; }
+    .experience-copy { padding:64px 40px 55px 64px; }
+    .experience-copy .eyebrow { color:var(--lime); }
+    .experience-copy h2 { font-family:"Manrope",sans-serif; font-size:43px; letter-spacing:-2px; line-height:1.1; margin:16px 0 20px; }
+    .experience-copy p { color:#bbc2ce; line-height:1.7; max-width:430px; }
+    .lime-btn { background:var(--lime); color:var(--ink); margin-top:16px; }
+
+    footer { padding:36px 0; }
+    footer .wrap { display:flex; justify-content:space-between; align-items:center; }
+    .footer-links { display:flex; gap:24px; color:#727970; font-size:13px; }
+
+    @media (max-width:900px) {
+      .nav-links { display:none; }
+      .menu-btn { display:block; }
+      .hero-grid { grid-template-columns:1fr; }
+      .hero-copy { padding:64px 28px 80px; }
+      h1 { font-size:54px; }
+      .hero-photo { height:480px; }
+      .search { grid-template-columns:1fr 1fr 54px; bottom:-72px; }
+      .search-field:nth-of-type(3) { display:none; }
+      .properties { padding-top:150px; }
+      .cards { grid-template-columns:1fr 1fr; }
+      .card:last-child { display:none; }
+      .experience-grid { grid-template-columns:1fr; }
+      .experience-image { height:350px; }
+    }
+    @media (max-width:600px) {
+      .wrap { padding-inline:18px; }
+      nav { height:72px; }
+      .nav-actions .icon-btn { display:none; }
+      .hero-copy { padding:48px 18px 54px; }
+      h1 { font-size:43px; letter-spacing:-2.5px; }
+      .hero-photo { height:390px; }
+      .search { width:calc(100% - 36px); grid-template-columns:1fr 54px; bottom:-48px; }
+      .search-field { border-right:0; }
+      .search-field:nth-of-type(2), .search-field:nth-of-type(3) { display:none; }
+      .properties { padding:120px 0 64px; }
+      .section-head h2 { font-size:30px; }
+      .cards { grid-template-columns:1fr; }
+      .card:nth-child(2) { display:none; }
+      .card-image { height:280px; }
+      .experience-copy { padding:48px 18px 54px; }
+      .experience-copy h2 { font-size:34px; }
+      footer .wrap { align-items:flex-start; gap:24px; flex-direction:column; }
+      .footer-links { flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a class="brand" href="#" aria-label="OYOM HOMES home"><span class="brand-mark"></span><span>OYOM HOMES</span></a>
+      <div class="nav-links">
+        <a href="#homes">Homes</a><a href="#experience">Experiences</a><a href="#">Destinations</a><a href="about.html">About</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" aria-label="Search">⌕</button>
+        <a class="text-link" href="#">List your home</a>
+        <button class="icon-btn menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Stay somewhere special</span>
+          <h1>Find your <em>perfect</em> escape.</h1>
+          <p>Exceptional homes, handpicked for slow mornings, spontaneous adventures, and everything in between.</p>
+          <a class="primary" href="#homes">Explore homes <span>→</span></a>
+        </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=88" alt="Elegant modern villa with pool">
+          <span class="photo-tag">Lakeview Villa · from $340/night</span>
+        </div>
+      </div>
+
+      <form class="search" onsubmit="event.preventDefault(); document.querySelector('#homes').scrollIntoView();">
+        <div class="search-field"><label>Where</label><input type="text" placeholder="City or destination" aria-label="Destination"></div>
+        <div class="search-field"><label>Check in — Check out</label><input type="text" placeholder="Add dates" aria-label="Dates"></div>
+        <div class="search-field"><label>Guests</label><select aria-label="Guests"><option>2 guests</option><option>1 guest</option><option>3 guests</option><option>4+ guests</option></select></div>
+        <button class="search-button" aria-label="Search homes">⌕</button>
+      </form>
+    </section>
+
+    <section class="properties" id="homes">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Handpicked for you</span><h2>Homes worth traveling for</h2></div>
+          <a class="text-link" href="#">View all homes</a>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85" alt="Modern villa with landscaped garden"><span class="tag">GUEST FAVORITE</span><button class="heart" aria-label="Save property">♡</button></div>
+            <div class="card-info"><div class="card-top"><div><h3>The Olive House</h3><span class="location">Mallorca, Spain · 4 guests</span></div><div class="price">$285 <small>/ night</small></div></div></div>
+          </article>
+          <article class="card">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=85" alt="Warm minimal apartment interior"><span class="tag">NEW</span><button class="heart" aria-label="Save property">♡</button></div>
+            <div class="card-info"><div class="card-top"><div><h3>Casa Aurelia</h3><span class="location">Oaxaca, Mexico · 6 guests</span></div><div class="price">$220 <small>/ night</small></div></div></div>
+          </article>
+          <article class="card">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Stylish coastal living room"><span class="tag">DESIGN STAY</span><button class="heart" aria-label="Save property">♡</button></div>
+            <div class="card-info"><div class="card-top"><div><h3>Stillwater Retreat</h3><span class="location">Comporta, Portugal · 2 guests</span></div><div class="price">$310 <small>/ night</small></div></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="wrap experience-grid">
+        <figure class="experience-image"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Peaceful coastal escape"></figure>
+        <div class="experience-copy">
+          <span class="eyebrow">Beyond the stay</span>
+          <h2>Make the everyday feel extraordinary.</h2>
+          <p>From private chefs to hidden coves, our local hosts create moments you’ll remember long after checkout.</p>
+          <a class="primary lime-btn" href="#">Discover experiences <span>→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><a class="brand" href="#"><span class="brand-mark"></span><span>OYOM HOMES</span></a><div class="footer-links"><a href="#">Instagram</a><a href="#">Privacy</a><a href="#">Terms</a><span>© 2026 Oyom Homes</span></div></div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.heart').forEach(button => {
+      button.addEventListener('click', () => {
+        button.classList.toggle('active');
+        button.textContent = button.classList.contains('active') ? '♥' : '♡';
+      });
+    });
+  </script>
+</body>
+</html>
